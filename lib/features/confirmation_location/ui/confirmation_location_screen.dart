@@ -3,16 +3,16 @@ import 'package:recover_id/features/alert_detail/ui/alert_detail_screen.dart';
 import 'package:recover_id/features/auth/ui/profile_dashboard_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class ConnfirmationLocationScreen extends StatefulWidget {
-  const ConnfirmationLocationScreen({Key? key}) : super(key: key);
+class ConfirmationLocationScreen extends StatefulWidget {
+  const ConfirmationLocationScreen({super.key});
 
   @override
-  _ConnfirmationLocationScreenState createState() =>
-      _ConnfirmationLocationScreenState();
+  _ConfirmationLocationScreenState createState() =>
+      _ConfirmationLocationScreenState();
 }
 
-class _ConnfirmationLocationScreenState
-    extends State<ConnfirmationLocationScreen> {
+class _ConfirmationLocationScreenState
+    extends State<ConfirmationLocationScreen> {
   String _selectedLocation = 'Kanor';
 
   _LocationRiskProfile get _riskProfile =>

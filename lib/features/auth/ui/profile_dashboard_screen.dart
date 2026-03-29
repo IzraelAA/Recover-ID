@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:recover_id/features/auth/ui/login_screen.dart';
+import 'package:recover_id/features/auth/ui/register_screen.dart';
 
 class ProfileDashboardScreen extends StatelessWidget {
   const ProfileDashboardScreen({Key? key}) : super(key: key);

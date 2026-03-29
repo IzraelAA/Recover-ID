@@ -9,9 +9,9 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  void _goToRegister() {
+  void _goToLogin() {
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const RegisterScreen()),
+      MaterialPageRoute(builder: (_) => const LoginScreen()),
     );
   }
 
@@ -69,7 +69,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   width: double.infinity,
                   height: 54,
                   child: ElevatedButton(
-                    onPressed: _goToRegister,
+                    onPressed: _goToLogin,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF2E5FD7),
                       foregroundColor: Colors.white,

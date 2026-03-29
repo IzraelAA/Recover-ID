@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:recover_id/features/confirmation_location/ui/connfirmation_location_screen.dart';
+import 'package:recover_id/features/auth/ui/register_screen.dart';
+import 'package:recover_id/features/confirmation_location/ui/confirmation_location_screen.dart';
 
-class RegisterScreen extends StatelessWidget {
-  const RegisterScreen({Key? key}) : super(key: key);
+class LoginScreen extends StatelessWidget {
+  const LoginScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +30,7 @@ class RegisterScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 18),
                 const Text(
-                  'Create Your Account',
+                  'Welcome Back',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 28,
@@ -39,7 +40,7 @@ class RegisterScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Register to start protecting your identity and location risk.',
+                  'Sign in to continue protecting your identity and location risk.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 15, color: Color(0xFF5A6482)),
                 ),
@@ -59,19 +60,6 @@ class RegisterScreen extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
-                      TextField(
-                        decoration: InputDecoration(
-                          labelText: 'Full Name',
-                          prefixIcon: const Icon(Icons.person_outline_rounded),
-                          filled: true,
-                          fillColor: const Color(0xFFF6F8FF),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide.none,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
                       TextField(
                         keyboardType: TextInputType.emailAddress,
                         decoration: InputDecoration(
@@ -99,18 +87,12 @@ class RegisterScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      TextField(
-                        obscureText: true,
-                        decoration: InputDecoration(
-                          labelText: 'Confirm Password',
-                          prefixIcon: const Icon(Icons.lock_person_outlined),
-                          filled: true,
-                          fillColor: const Color(0xFFF6F8FF),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide.none,
-                          ),
+                      const SizedBox(height: 10),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          onPressed: () {},
+                          child: const Text('Forgot Password?'),
                         ),
                       ),
                       const SizedBox(height: 18),
@@ -122,7 +104,7 @@ class RegisterScreen extends StatelessWidget {
                             Navigator.of(context).pushReplacement(
                               MaterialPageRoute(
                                 builder: (_) =>
-                                    const ConnfirmationLocationScreen(),
+                                    const ConfirmationLocationScreen(),
                               ),
                             );
                           },
@@ -135,13 +117,33 @@ class RegisterScreen extends StatelessWidget {
                             ),
                           ),
                           child: const Text(
-                            'Register',
+                            'Login',
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Text(
+                            'Belum punya akun?',
+                            style: TextStyle(color: Color(0xFF5A6482)),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => const RegisterScreen(),
+                                ),
+                              );
+                            },
+                            child: const Text('Register'),
+                          ),
+                        ],
                       ),
                     ],
                   ),
